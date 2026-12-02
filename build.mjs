@@ -10,6 +10,7 @@ import { layout } from './src/layout.mjs';
 import { home } from './src/pages/home.mjs';
 import { djPage } from './src/pages/dj.mjs';
 import { emission } from './src/pages/emission.mjs';
+import { roda, rodaDescription, rodaPhoto } from './src/pages/roda.mjs';
 import { dateLabel, isoDuration, todo } from './src/lib.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
@@ -156,6 +157,22 @@ pages.push({
   }),
 });
 
+// ---------- RODA DJS ----------
+pages.push({
+  path: 'roda-djs.html',
+  priority: '0.9',
+  html: layout({
+    site,
+    assets,
+    path: 'roda-djs.html',
+    active: 'roda',
+    title: `RODA DJS — Mix collectif pour festivals et événements | ${site.name}`,
+    description: rodaDescription,
+    ogImage: rodaPhoto,
+    body: roda({ site }),
+  }),
+});
+
 // ---------- Pages DJ ----------
 for (const dj of djs) {
   // Sans pistes renseignées, la page reprend les épisodes de l'émission où le DJ joue.
@@ -253,6 +270,7 @@ Contact et booking : ${site.email}
 ## Pages
 
 - [Accueil](${site.url}/) : présentation du collectif, prochaines dates, chiffres clés, émission, roster, booking.
+- [RODA DJS](${site.url}/roda-djs.html) : ${rodaDescription}
 - [Émission](${site.url}/emission.html) : ${site.show.name}, émission de podcasts (${site.show.frequency.toLowerCase()}). ${episodes.length} épisodes sur ${site.show.seasons.length} saisons.
 ${djs.map((d) => `- [${d.name}](${site.url}/djs/${d.slug}.html) : DJ résident (${d.styles.join(', ')}).`).join('\n')}
 

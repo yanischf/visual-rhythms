@@ -35,6 +35,7 @@ function header({ site, active, rel }) {
     { id: 'home', label: 'Accueil', href: `${rel}index.html` },
     { id: 'djs', label: 'Djs', href: `${rel}index.html#djs` },
     { id: 'emission', label: 'Émission', href: `${rel}emission.html` },
+    { id: 'roda', label: 'RODA DJS', href: `${rel}roda-djs.html` },
   ];
   const nav = items
     .map((it) => `<li><a class="pill" href="${it.href}"${it.id === active ? ' aria-current="page"' : ''}>${it.label}</a></li>`)
